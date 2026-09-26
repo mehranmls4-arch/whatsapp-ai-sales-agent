@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+:root {
+  /* NovaHome design tokens — a furniture-showroom palette (walnut/brass/sage),
+     deliberately not the generic cream+terracotta AI-page default. */
+  --paper: #F7F5F1;
+  --surface: #FFFFFF;
+  --ink: #201C18;
+  --ink-soft: #5B564D;
+  --border: #E4DFD5;
+  --walnut: #7A4A2B;
+  --brass: #B8792C;
+  --brass-soft: #F1E3CC;
+  --sage: #3F6B4A;
+  --sage-soft: #E4EDE5;
+  --clay: #9C4A3B;
+  --clay-soft: #F3E1DD;
+  --slate: #4A5568;
+  --slate-soft: #E8EBEF;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-border: var(--border);
+  --color-walnut: var(--walnut);
+  --color-brass: var(--brass);
+  --color-brass-soft: var(--brass-soft);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-slate: var(--slate);
+  --color-slate-soft: var(--slate-soft);
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+::selection {
+  background: var(--brass-soft);
+  color: var(--walnut);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
