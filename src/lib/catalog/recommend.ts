@@ -46,10 +46,23 @@ export function rankCandidates(
 
     if (input.preferred_size) {
       const attrSize = String(product.attributes?.size ?? "").toLowerCase();
+      const attrPosition = String(product.attributes?.position ?? "").toLowerCase();
       const wanted = input.preferred_size.toLowerCase();
       if (attrSize && (attrSize.includes(wanted) || wanted.includes(attrSize))) {
         score += 25;
         reasons.push(`matches preferred size (${input.preferred_size})`);
+      } else if (attrPosition) {
+        const wantsBoth = wanted.includes("front & rear") || wanted.includes("both");
+        const wantsFront = !wantsBoth && wanted.includes("front");
+        const wantsRear = !wantsBoth && wanted.includes("rear");
+        if (
+          (wantsBoth && attrPosition === "both") ||
+          (wantsFront && attrPosition === "front") ||
+          (wantsRear && attrPosition === "rear")
+        ) {
+          score += 25;
+          reasons.push(`matches service position (${attrPosition})`);
+        }
       }
     }
 

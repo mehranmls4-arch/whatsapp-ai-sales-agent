@@ -23,7 +23,7 @@ export default async function AppointmentsPage() {
     <div className="p-6 md:p-8 space-y-6 max-w-4xl">
       <div>
         <h1 className="font-display text-2xl font-semibold">Appointments</h1>
-        <p className="mt-1 text-sm text-ink-soft">Call-backs, showroom visits, and demo requests captured by the agent.</p>
+        <p className="mt-1 text-sm text-ink-soft">Drop-off bookings, call-backs, and appointment requests captured by the agent.</p>
       </div>
       <div className="space-y-2">
         {rows.length === 0 && <p className="text-sm text-ink-soft">No appointments requested yet.</p>}

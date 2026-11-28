@@ -2,15 +2,19 @@ import { db } from "@/db/client";
 import { products } from "@/db/schema";
 import Link from "next/link";
 import { StagePill } from "@/components/ui/badge";
-import { formatPKR, titleCase } from "@/lib/utils/format";
+import { formatPriceOrRange, titleCase } from "@/lib/utils/format";
+import { isAutoRepairDomain } from "@/lib/domain";
 import { cn } from "@/lib/utils/cn";
 
 export const dynamic = "force-dynamic";
 
-const CATEGORIES = ["all", "sofa", "bed", "dining_table", "wardrobe", "office_furniture"] as const;
+const AUTO_CATEGORIES = ["all", "brakes", "oil_change", "diagnostics", "tires", "ac_heating", "maintenance"] as const;
+const FURNITURE_CATEGORIES = ["all", "sofa", "bed", "dining_table", "wardrobe", "office_furniture"] as const;
 const STOCK_STATUSES = ["all", "in_stock", "low_stock", "out_of_stock"] as const;
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ category?: string; stock?: string; q?: string }> }) {
+  const autoMode = isAutoRepairDomain();
+  const CATEGORIES = autoMode ? AUTO_CATEGORIES : FURNITURE_CATEGORIES;
   const { category, stock, q } = await searchParams;
   let rows = await db.select().from(products).orderBy(products.category, products.price);
 
@@ -24,8 +28,12 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   return (
     <div className="p-6 md:p-8 space-y-6 max-w-5xl">
       <div>
-        <h1 className="font-display text-2xl font-semibold">Product Catalog</h1>
-        <p className="mt-1 text-sm text-ink-soft">The AI agent can only search and recommend what actually exists here — nothing is invented at chat time.</p>
+        <h1 className="font-display text-2xl font-semibold">{autoMode ? "Service Catalog" : "Product Catalog"}</h1>
+        <p className="mt-1 text-sm text-ink-soft">
+          {autoMode
+            ? "Estimate ranges only. The AI advisor can only quote ranges from this catalog and never gives binding quotes."
+            : "The AI agent can only search and recommend what actually exists here. Nothing is invented at chat time."}
+        </p>
       </div>
 
       <form className="flex flex-wrap items-center gap-3" method="get">
@@ -74,7 +82,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
                 <td className="px-4 py-2.5 font-mono text-xs text-ink-soft">{p.sku}</td>
                 <td className="px-4 py-2.5 font-medium">{p.name}</td>
                 <td className="px-4 py-2.5 text-ink-soft">{titleCase(p.category)}</td>
-                <td className="px-4 py-2.5 tabular-nums">{formatPKR(p.price)}</td>
+                <td className="px-4 py-2.5 tabular-nums">{formatPriceOrRange(p.price, p.attributes)}</td>
                 <td className="px-4 py-2.5"><StagePill value={p.stockStatus} /></td>
                 <td className="px-4 py-2.5 text-xs text-ink-soft">
                   {Object.entries(p.attributes ?? {}).map(([k, v]) => `${k}: ${v}`).join(" · ") || "—"}

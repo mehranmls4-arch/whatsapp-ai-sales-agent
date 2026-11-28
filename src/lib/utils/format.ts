@@ -3,6 +3,21 @@ export function formatPKR(amount: number | null | undefined): string {
   return `PKR ${amount.toLocaleString()}`;
 }
 
+export function formatPriceOrRange(
+  amount: number | null | undefined,
+  attributes?: Record<string, string | number | boolean> | null
+): string {
+  const min = attributes?.estimateMin;
+  const max = attributes?.estimateMax;
+  if (typeof min === "number" && typeof max === "number") {
+    return `$${min.toLocaleString()}-$${max.toLocaleString()} (est.)`;
+  }
+  if (attributes?.currency === "USD" && typeof amount === "number") {
+    return `$${amount.toLocaleString()}`;
+  }
+  return formatPKR(amount);
+}
+
 export function formatRelativeTime(date: Date | string | null | undefined): string {
   if (!date) return "—";
   const d = typeof date === "string" ? new Date(date) : date;

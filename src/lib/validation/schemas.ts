@@ -5,10 +5,24 @@ import { z } from "zod";
  * conversation continues. All fields are optional because the agent
  * fills them incrementally rather than demanding everything at once.
  */
+export const PRODUCT_CATEGORIES = [
+  "sofa",
+  "bed",
+  "dining_table",
+  "wardrobe",
+  "office_furniture",
+  "brakes",
+  "oil_change",
+  "diagnostics",
+  "tires",
+  "ac_heating",
+  "maintenance",
+] as const;
+
 export const LeadStateSchema = z.object({
   intent: z.enum(["purchase", "inquiry", "browsing", "complaint", "unknown"]).optional(),
   product_category: z
-    .enum(["sofa", "bed", "dining_table", "wardrobe", "office_furniture", "unknown"])
+    .enum([...PRODUCT_CATEGORIES, "unknown"])
     .optional(),
   quantity: z.number().int().positive().max(100).optional(),
   budget_max: z.number().int().positive().max(100_000_000).optional(),
@@ -24,9 +38,7 @@ export type LeadState = z.infer<typeof LeadStateSchema>;
 
 /** Input contract for the search_products tool. */
 export const SearchProductsInputSchema = z.object({
-  category: z
-    .enum(["sofa", "bed", "dining_table", "wardrobe", "office_furniture"])
-    .optional(),
+  category: z.enum(PRODUCT_CATEGORIES).optional(),
   budget_max: z.number().int().positive().optional(),
   budget_min: z.number().int().nonnegative().optional(),
   keyword: z.string().max(128).optional(),
@@ -36,9 +48,7 @@ export type SearchProductsInput = z.infer<typeof SearchProductsInputSchema>;
 
 /** Input contract for the recommend_products tool. */
 export const RecommendProductsInputSchema = z.object({
-  category: z
-    .enum(["sofa", "bed", "dining_table", "wardrobe", "office_furniture"])
-    .optional(),
+  category: z.enum(PRODUCT_CATEGORIES).optional(),
   budget_max: z.number().int().positive().optional(),
   preferred_size: z.string().max(64).optional(),
   limit: z.number().int().positive().max(10).default(3),

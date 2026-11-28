@@ -32,6 +32,7 @@ export const DEFAULT_SCORING_CONFIG: LeadScoringConfig = {
   },
   serviceableCities: [
     "karachi","lahore","islamabad","rawalpindi","sukkur","rohri","hyderabad","multan","faisalabad",
+    "houston","katy","sugar land","pearland","pasadena","cypress","spring","the woodlands","humble","bellaire",
   ],
   engagementMessageThreshold: 3,
 };

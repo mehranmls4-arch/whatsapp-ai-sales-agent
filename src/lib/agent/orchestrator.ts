@@ -7,8 +7,10 @@ import { getToolByName } from "./tools";
 import { LeadStateSchema, type LeadState } from "../validation/schemas";
 import { getWhatsAppProvider } from "../whatsapp";
 import { runAutomationForEvent } from "../automation/engine";
+import { isAutoRepairDomain } from "../domain";
+import { AUTO_REPAIR_SYSTEM_PROMPT } from "../auto-repair/catalog";
 
-const SYSTEM_PROMPT = `You are NovaHome's WhatsApp sales assistant. NovaHome sells home furniture: sofas, beds, dining tables, wardrobes, and office furniture.
+const FURNITURE_SYSTEM_PROMPT = `You are NovaHome's WhatsApp sales assistant. NovaHome sells home furniture: sofas, beds, dining tables, wardrobes, and office furniture.
 
 Rules:
 - Be concise, warm, and professional, like a helpful showroom sales rep texting on WhatsApp.
@@ -20,6 +22,10 @@ Rules:
 - Call create_appointment when the customer wants a call, showroom visit, or demo.
 - Call human_handoff when the customer explicitly asks for a human, is frustrated, needs price negotiation, or the request is outside your confidence (payment/order issues, unusual requests).
 - Keep replies under ~4 sentences.`;
+
+function getActiveSystemPrompt(): string {
+  return isAutoRepairDomain() ? AUTO_REPAIR_SYSTEM_PROMPT : FURNITURE_SYSTEM_PROMPT;
+}
 
 const MAX_ITERATIONS = 4;
 
@@ -148,7 +154,7 @@ export async function handleIncomingMessage(
   while (iteration < MAX_ITERATIONS) {
     const [freshLead] = await db.select().from(leads).where(eq(leads.id, lead.id)).limit(1);
     const decision = await provider.decide({
-      systemPrompt: SYSTEM_PROMPT,
+      systemPrompt: getActiveSystemPrompt(),
       history,
       latestMessage: input.text,
       leadState: leadRowToState(freshLead),

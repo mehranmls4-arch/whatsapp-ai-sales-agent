@@ -24,9 +24,17 @@ export function AdminSidebar() {
     <aside className="hidden md:flex w-60 shrink-0 flex-col border-r border-border bg-surface">
       <div className="px-5 py-5 border-b border-border">
         <Link href="/" className="flex items-center gap-2">
-          <span className="font-display text-lg font-semibold text-walnut">NovaHome</span>
+          <span className="font-display text-lg font-semibold text-walnut">
+            {(process.env.NEXT_PUBLIC_BUSINESS_DOMAIN ?? "auto_repair").toLowerCase() === "furniture"
+              ? "NovaHome"
+              : "Demo Auto Care"}
+          </span>
         </Link>
-        <p className="mt-0.5 text-xs text-ink-soft">Sales Ops Console</p>
+        <p className="mt-0.5 text-xs text-ink-soft">
+          {(process.env.NEXT_PUBLIC_BUSINESS_DOMAIN ?? "auto_repair").toLowerCase() === "furniture"
+            ? "Sales Ops Console"
+            : "Service Ops Console"}
+        </p>
       </div>
       <nav className="flex-1 px-3 py-4 space-y-0.5">
         {NAV_ITEMS.map((item) => {

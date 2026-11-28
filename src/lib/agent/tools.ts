@@ -97,7 +97,8 @@ export const recommendProductsTool: ToolDefinition<z.infer<typeof RecommendProdu
       count: ranked.length,
       recommendations: ranked.map((r) => ({
         sku: r.product.sku, name: r.product.name, price: r.product.price,
-        stock_status: r.product.stockStatus, match_score: r.matchScore, match_reasons: r.matchReasons,
+        stock_status: r.product.stockStatus, attributes: r.product.attributes,
+        match_score: r.matchScore, match_reasons: r.matchReasons,
       })),
     };
   },

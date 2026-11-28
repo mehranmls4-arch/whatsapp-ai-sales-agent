@@ -20,7 +20,14 @@ interface CustomerOption {
   leadScore: number | null;
 }
 
+const IS_AUTO_REPAIR = (process.env.NEXT_PUBLIC_BUSINESS_DOMAIN ?? "auto_repair").toLowerCase() !== "furniture";
+
 function randomNumber() {
+  if (IS_AUTO_REPAIR) {
+    // Reserved fictional US 555-01xx range for safe demo recordings
+    const suffix = String(Math.floor(10 + Math.random() * 89));
+    return `+171355501${suffix}`;
+  }
   return `+92300${Math.floor(1000000 + Math.random() * 8999999)}`;
 }
 
@@ -177,6 +184,9 @@ export function WhatsAppSimulator() {
       <div className="rounded-2xl border border-border bg-surface overflow-hidden flex flex-col h-[640px]">
         <div className="bg-walnut text-white px-4 py-3 flex items-center justify-between">
           <div className="min-w-0">
+            {IS_AUTO_REPAIR && (
+              <div className="text-[11px] uppercase tracking-wide text-white/75 mb-0.5">Demo Auto Care · AI Service Advisor</div>
+            )}
             <input
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
@@ -195,7 +205,11 @@ export function WhatsAppSimulator() {
         <div ref={scrollRef} className="flex-1 overflow-y-auto px-3 py-3 space-y-2 bg-[repeating-linear-gradient(45deg,#F7F5F1,#F7F5F1_10px,#F3EFE6_10px,#F3EFE6_20px)]">
           {loadingHistory && <p className="text-center text-xs text-ink-soft mt-8">Loading conversation…</p>}
           {!loadingHistory && messages.length === 0 && (
-            <p className="text-center text-xs text-ink-soft mt-8">Send a message as the customer to start — try &quot;I need a sofa for my living room&quot;.</p>
+            <p className="text-center text-xs text-ink-soft mt-8">
+              {IS_AUTO_REPAIR
+                ? 'Send a message as the customer to start. Try "Hi, are you guys open tomorrow?".'
+                : 'Send a message as the customer to start. Try "I need a sofa for my living room".'}
+            </p>
           )}
           {messages.map((m) => (
             <div key={m.id} className={m.direction === "inbound" ? "flex justify-end" : "flex justify-start"}>
